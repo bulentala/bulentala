@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "slug": "likya-uygarligi",
+    "title": "Likya Uygarlığı",
+    "date": "14.12.2026",
+    "type": "kitap",
+    "citation": "Bryce 1986 · Darga 2011",
+    "settlements": ["Ksanthos", "Letoon", "Tlos", "Patara"]
+  },
+  {
+    "id": 2,
+    "slug": "fethiye-tarihi",
+    "title": "Fethiye Tarihi",
+    "date": "13.12.2026",
+    "type": "kitap",
+    "citation": "Bean 1978 · Akurgal 1995",
+    "settlements": ["Telmessos"]
+  },
+  {
+    "id": 3,
+    "slug": "kayakoy",
+    "title": "Kayaköy",
+    "date": "12.12.2026",
+    "type": "seyahatname",
+    "citation": "Fellows 1852 · Bean 1978",
+    "settlements": ["Kayaköy", "Telmessos"]
+  },
+  {
+    "id": 4,
+    "slug": "tlos-antik-kenti",
+    "title": "Tlos Antik Kenti",
+    "date": "11.12.2026",
+    "type": "kazı-raporu",
+    "citation": "Strabon XIV.3.5 · KST 42",
+    "settlements": ["Tlos", "Ksanthos"]
+  },
+  {
+    "id": 5,
+    "slug": "patara-antik-kenti",
+    "title": "Patara Antik Kenti",
+    "date": "10.12.2026",
+    "type": "kazı-raporu",
+    "citation": "Strabon XIV.3.6 · TAM II 396",
+    "settlements": ["Patara", "Ksanthos"]
+  },
+  {
+    "id": 6,
+    "slug": "letoon-kutsal-alani",
+    "title": "Letoon Kutsal Alanı",
+    "date": "09.12.2026",
+    "type": "kazı-raporu",
+    "citation": "Strabon XIV.2.3 · KST 18",
+    "settlements": ["Letoon", "Ksanthos"]
+  },
+  {
+    "id": 7,
+    "slug": "pinara-antik-kenti",
+    "title": "Pinara Antik Kenti",
+    "date": "08.12.2026",
+    "type": "makale",
+    "citation": "Anadolu 18 (1995) · Hall 1986",
+    "settlements": ["Pinara", "Ksanthos"]
+  },
+  {
+    "id": 8,
+    "slug": "sidyma-antik-kenti",
+    "title": "Sidyma Antik Kenti",
+    "date": "07.12.2026",
+    "type": "makale",
+    "citation": "StEphem 1998 · Anadolu 12",
+    "settlements": ["Sidyma", "Pinara"]
+  },
+  {
+    "id": 9,
+    "slug": "telmessos-antik-kenti",
+    "title": "Telmessos Antik Kenti",
+    "date": "06.12.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 104872 · 2001",
+    "settlements": ["Telmessos", "Kayaköy"]
+  },
+  {
+    "id": 10,
+    "slug": "xanthos-ve-likya-tarihi",
+    "title": "Xanthos ve Likya Tarihi",
+    "date": "05.12.2026",
+    "type": "kitap",
+    "citation": "Akurgal 1995 · Bryce 1986",
+    "settlements": ["Ksanthos", "Letoon"]
+  },
+  {
+    "id": 11,
+    "slug": "likya-yolu",
+    "title": "Likya Yolu",
+    "date": "04.12.2026",
+    "type": "seyahatname",
+    "citation": "Bean 1978 · Azak 2011",
+    "settlements": ["Telmessos", "Patara", "Kalkan"]
+  },
+  {
+    "id": 12,
+    "slug": "oludeniz-ve-dogasi",
+    "title": "Ölüdeniz ve Doğası",
+    "date": "03.12.2026",
+    "type": "seyahatname",
+    "citation": "Fellows 1852 · Özgüç 1963",
+    "settlements": ["Telmessos", "Ölüdeniz"]
+  },
+  {
+    "id": 13,
+    "slug": "saklikent-kanyonu",
+    "title": "Saklıkent Kanyonu",
+    "date": "02.12.2026",
+    "type": "seyahatname",
+    "citation": "Bean 1978 · KST 2004",
+    "settlements": ["Tlos", "Saklıkent"]
+  },
+  {
+    "id": 14,
+    "slug": "kelebekler-vadisi",
+    "title": "Kelebekler Vadisi",
+    "date": "01.12.2026",
+    "type": "seyahatname",
+    "citation": "Spratt 1847 · Bean 1978",
+    "settlements": ["Faralya", "Ölüdeniz"]
+  },
+  {
+    "id": 15,
+    "slug": "gemiler-adasi",
+    "title": "Gemiler Adası",
+    "date": "30.11.2026",
+    "type": "kazı-raporu",
+    "citation": "KST 22 · Strabon XIV.3.2",
+    "settlements": ["Gemiler", "Telmessos"]
+  },
+  {
+    "id": 16,
+    "slug": "likya-kaya-mezarlari",
+    "title": "Likya Kaya Mezarları",
+    "date": "29.11.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 221045 · 2014",
+    "settlements": ["Telmessos", "Pinara", "Ksanthos"]
+  },
+  {
+    "id": 17,
+    "slug": "amintas-kaya-mezari",
+    "title": "Amintas Kaya Mezarı",
+    "date": "28.11.2026",
+    "type": "makale",
+    "citation": "Anadolu 9 (1964) · Bean 1978",
+    "settlements": ["Telmessos"]
+  },
+  {
+    "id": 18,
+    "slug": "likya-dili-ve-alfabesi",
+    "title": "Likya Dili ve Alfabesi",
+    "date": "27.11.2026",
+    "type": "korpus",
+    "citation": "TAM I · Neumann 2007",
+    "settlements": ["Ksanthos", "Letoon"]
+  },
+  {
+    "id": 19,
+    "slug": "likya-sikkeleri",
+    "title": "Likya Sikkeleri",
+    "date": "26.11.2026",
+    "type": "korpus",
+    "citation": "TAM II · Hall 1985",
+    "settlements": ["Ksanthos", "Patara", "Tlos"]
+  },
+  {
+    "id": 20,
+    "slug": "likya-mitolojisi",
+    "title": "Likya Mitolojisi",
+    "date": "25.11.2026",
+    "type": "antik-kaynak",
+    "citation": "Apollodoros I.6 · Strabon XIV.3.5",
+    "settlements": ["Letoon", "Tlos", "Ksanthos"]
+  },
+  {
+    "id": 21,
+    "slug": "antik-cagda-fethiye",
+    "title": "Antik Çağda Fethiye",
+    "date": "24.11.2026",
+    "type": "antik-kaynak",
+    "citation": "Strabon XIV.2.3 · Herodotos I.173",
+    "settlements": ["Telmessos"]
+  },
+  {
+    "id": 22,
+    "slug": "kadyanda-antik-kenti",
+    "title": "Kadyanda Antik Kenti",
+    "date": "23.11.2026",
+    "type": "kazı-raporu",
+    "citation": "KST 35 · Strabon XIV.3.4",
+    "settlements": ["Kadyanda"]
+  },
+  {
+    "id": 23,
+    "slug": "araksa-antik-kenti",
+    "title": "Araksa Antik Kenti",
+    "date": "22.11.2026",
+    "type": "makale",
+    "citation": "JSav 1992 · AnatSt 44",
+    "settlements": ["Araksa", "Ksanthos"]
+  },
+  {
+    "id": 24,
+    "slug": "oinoanda-antik-kenti",
+    "title": "Oinoanda Antik Kenti",
+    "date": "21.11.2026",
+    "type": "korpus",
+    "citation": "SEG 57 · TAM II 550",
+    "settlements": ["Oinoanda", "Ksanthos"]
+  },
+  {
+    "id": 25,
+    "slug": "ksanthos-vadisi",
+    "title": "Ksanthos Vadisi",
+    "date": "20.11.2026",
+    "type": "makale",
+    "citation": "Anadolu 21 (2002) · Bryce 1986",
+    "settlements": ["Ksanthos", "Letoon"]
+  },
+  {
+    "id": 26,
+    "slug": "likya-birligi",
+    "title": "Likya Birliği",
+    "date": "19.11.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 178309 · 2009",
+    "settlements": ["Patara", "Ksanthos", "Tlos"]
+  },
+  {
+    "id": 27,
+    "slug": "likya-sehir-devletleri",
+    "title": "Likya Şehir Devletleri",
+    "date": "18.11.2026",
+    "type": "kitap",
+    "citation": "Heberdey 1897 · Bryce 1986",
+    "settlements": ["Ksanthos", "Patara", "Tlos", "Telmessos"]
+  },
+  {
+    "id": 28,
+    "slug": "roma-doneminde-likya",
+    "title": "Roma Döneminde Likya",
+    "date": "17.11.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 305612 · 2017",
+    "settlements": ["Patara", "Telmessos", "Ksanthos"]
+  },
+  {
+    "id": 29,
+    "slug": "bizans-doneminde-fethiye",
+    "title": "Bizans Döneminde Fethiye",
+    "date": "16.11.2026",
+    "type": "bildiri",
+    "citation": "I. Likya Sempozyumu 2016 · Bildiri No: 04",
+    "settlements": ["Telmessos", "Kayaköy"]
+  },
+  {
+    "id": 30,
+    "slug": "osmanli-doneminde-fethiye",
+    "title": "Osmanlı Döneminde Fethiye",
+    "date": "15.11.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 441209 · 2020",
+    "settlements": ["Telmessos", "Kayaköy"]
+  },
+  {
+    "id": 31,
+    "slug": "fethiyenin-eski-adi-telmessos",
+    "title": "Fethiye'nin Eski Adı Telmessos",
+    "date": "14.11.2026",
+    "type": "antik-kaynak",
+    "citation": "Plinius NH V.105 · Strabon XIV.2.3",
+    "settlements": ["Telmessos"]
+  },
+  {
+    "id": 32,
+    "slug": "likya-mimarisinin-ozellikleri",
+    "title": "Likya Mimarisinin Özellikleri",
+    "date": "13.11.2026",
+    "type": "bildiri",
+    "citation": "II. Likya Sempozyumu 2018 · Bildiri No: 11",
+    "settlements": ["Ksanthos", "Letoon", "Patara"]
+  },
+  {
+    "id": 33,
+    "slug": "likya-lahitleri",
+    "title": "Likya Lahitleri",
+    "date": "12.11.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 552318 · 2022",
+    "settlements": ["Telmessos", "Ksanthos", "Pinara"]
+  },
+  {
+    "id": 34,
+    "slug": "antik-tiyatrolar",
+    "title": "Antik Tiyatrolar",
+    "date": "11.11.2026",
+    "type": "bildiri",
+    "citation": "I. Likya Sempozyumu 2016 · Bildiri No: 07",
+    "settlements": ["Patara", "Tlos", "Telmessos"]
+  },
+  {
+    "id": 35,
+    "slug": "likya-liman-kentleri",
+    "title": "Likya Liman Kentleri",
+    "date": "10.11.2026",
+    "type": "bildiri",
+    "citation": "III. Likya Sempozyumu 2021 · Bildiri No: 02",
+    "settlements": ["Patara", "Telmessos", "Kaunos"]
+  },
+  {
+    "id": 36,
+    "slug": "kaunos-antik-kenti",
+    "title": "Kaunos Antik Kenti",
+    "date": "09.11.2026",
+    "type": "kazı-raporu",
+    "citation": "Strabon XIV.2.2 · KST 20",
+    "settlements": ["Kaunos", "Dalyan"]
+  },
+  {
+    "id": 37,
+    "slug": "kalkan-ve-antik-yerlesimler",
+    "title": "Kalkan ve Antik Yerleşimler",
+    "date": "08.11.2026",
+    "type": "seyahatname",
+    "citation": "Bean 1978 · Fellows 1852",
+    "settlements": ["Kalkan", "Patara"]
+  },
+  {
+    "id": 38,
+    "slug": "kabak-koyu",
+    "title": "Kabak Koyu",
+    "date": "07.11.2026",
+    "type": "seyahatname",
+    "citation": "Spratt 1847 · Azak 2011",
+    "settlements": ["Kabak", "Faralya"]
+  },
+  {
+    "id": 39,
+    "slug": "faralya-koyu",
+    "title": "Faralya Köyü",
+    "date": "06.11.2026",
+    "type": "seyahatname",
+    "citation": "Bean 1978 · Özgüç 1963",
+    "settlements": ["Faralya", "Kabak"]
+  },
+  {
+    "id": 40,
+    "slug": "calis-plaji",
+    "title": "Çalış Plajı",
+    "date": "05.11.2026",
+    "type": "seyahatname",
+    "citation": "Azak 2011 · Bean 1978",
+    "settlements": ["Çalış", "Telmessos"]
+  },
+  {
+    "id": 41,
+    "slug": "fethiye-korfezi",
+    "title": "Fethiye Körfezi",
+    "date": "04.11.2026",
+    "type": "antik-kaynak",
+    "citation": "Strabon XIV.2.3 · Plinius NH V.105",
+    "settlements": ["Telmessos", "Göcek"]
+  },
+  {
+    "id": 42,
+    "slug": "gocek-ve-on-iki-adalar",
+    "title": "Göcek ve On İki Adalar",
+    "date": "03.11.2026",
+    "type": "seyahatname",
+    "citation": "Spratt 1847 · Beaufort 1817",
+    "settlements": ["Göcek", "Telmessos"]
+  },
+  {
+    "id": 43,
+    "slug": "afkule-manastiri",
+    "title": "Afkule Manastırı",
+    "date": "02.11.2026",
+    "type": "makale",
+    "citation": "Anadolu 25 (2012) · Foss 1993",
+    "settlements": ["Afkule", "Kayaköy"]
+  },
+  {
+    "id": 44,
+    "slug": "fethiye-arkeoloji-muzesi",
+    "title": "Fethiye Arkeoloji Müzesi",
+    "date": "01.11.2026",
+    "type": "korpus",
+    "citation": "TAM I · Müze Kat. 2010",
+    "settlements": ["Telmessos", "Ksanthos"]
+  },
+  {
+    "id": 45,
+    "slug": "likya-mezar-gelenekleri",
+    "title": "Likya Mezar Gelenekleri",
+    "date": "31.10.2026",
+    "type": "bildiri",
+    "citation": "II. Likya Sempozyumu 2018 · Bildiri No: 09",
+    "settlements": ["Telmessos", "Pinara", "Ksanthos"]
+  },
+  {
+    "id": 46,
+    "slug": "antik-likyada-gunluk-yasam",
+    "title": "Antik Likya'da Günlük Yaşam",
+    "date": "30.10.2026",
+    "type": "kitap",
+    "citation": "Akurgal 1995 · Özgüç 1963",
+    "settlements": ["Ksanthos", "Telmessos", "Letoon"]
+  },
+  {
+    "id": 47,
+    "slug": "likyada-ticaret-ve-denizcilik",
+    "title": "Likya'da Ticaret ve Denizcilik",
+    "date": "29.10.2026",
+    "type": "bildiri",
+    "citation": "III. Likya Sempozyumu 2021 · Bildiri No: 06",
+    "settlements": ["Patara", "Telmessos", "Kaunos"]
+  },
+  {
+    "id": 48,
+    "slug": "likya-ve-pers-imparatorlugu",
+    "title": "Likya ve Pers İmparatorluğu",
+    "date": "28.10.2026",
+    "type": "antik-kaynak",
+    "citation": "Herodotos I.173 · Ksenofon Hell. 1.1",
+    "settlements": ["Ksanthos", "Tlos"]
+  },
+  {
+    "id": 49,
+    "slug": "likya-ve-buyuk-iskender",
+    "title": "Likya ve Büyük İskender",
+    "date": "27.10.2026",
+    "type": "antik-kaynak",
+    "citation": "Arrianos Anab. I.24 · Strabon XIV.3.4",
+    "settlements": ["Telmessos", "Ksanthos", "Patara"]
+  },
+  {
+    "id": 50,
+    "slug": "likya-yazitlari",
+    "title": "Likya Yazıtları",
+    "date": "26.10.2026",
+    "type": "korpus",
+    "citation": "TAM I-II · Neumann 2007",
+    "settlements": ["Ksanthos", "Letoon", "Tlos"]
+  },
+  {
+    "id": 51,
+    "slug": "likya-arkeolojisinin-tarihi",
+    "title": "Likya Arkeolojisinin Tarihi",
+    "date": "25.10.2026",
+    "type": "kitap",
+    "citation": "Akurgal 1995 · Bean 1978",
+    "settlements": ["Ksanthos", "Patara", "Tlos"]
+  },
+  {
+    "id": 52,
+    "slug": "charles-fellows-ve-likya",
+    "title": "Charles Fellows ve Likya",
+    "date": "24.10.2026",
+    "type": "seyahatname",
+    "citation": "Fellows 1852 · Travels in Lycia",
+    "settlements": ["Ksanthos", "Patara", "Tlos"]
+  },
+  {
+    "id": 53,
+    "slug": "george-e-bean-ve-likya",
+    "title": "George E. Bean ve Likya",
+    "date": "23.10.2026",
+    "type": "seyahatname",
+    "citation": "Bean 1978 · Turkey's Southern Shore",
+    "settlements": ["Telmessos", "Patara", "Ksanthos"]
+  },
+  {
+    "id": 54,
+    "slug": "likyada-kult-ve-inanclar",
+    "title": "Likya'da Kült ve İnançlar",
+    "date": "22.10.2026",
+    "type": "tez",
+    "citation": "YÖK Tez No: 634817 · 2023",
+    "settlements": ["Letoon", "Tlos", "Patara"]
+  },
+  {
+    "id": 55,
+    "slug": "antik-donemde-anadolu",
+    "title": "Antik Dönemde Anadolu",
+    "date": "21.10.2026",
+    "type": "kitap",
+    "citation": "Darga 2011 · Akurgal 1995",
+    "settlements": ["Ksanthos", "Telmessos"]
+  },
+  {
+    "id": 56,
+    "slug": "fethiyenin-geleneksel-mimarisi",
+    "title": "Fethiye'nin Geleneksel Mimarisi",
+    "date": "20.10.2026",
+    "type": "bildiri",
+    "citation": "I. Fethiye Sempozyumu 2019 · Bildiri No: 03",
+    "settlements": ["Kayaköy", "Telmessos"]
+  },
+  {
+    "id": 57,
+    "slug": "kayakoyun-tarihi-evleri",
+    "title": "Kayaköy'ün Tarihi Evleri",
+    "date": "19.10.2026",
+    "type": "makale",
+    "citation": "Anadolu 31 (2019) · Foss 1993",
+    "settlements": ["Kayaköy"]
+  },
+  {
+    "id": 58,
+    "slug": "fethiyenin-kulturel-mirasi",
+    "title": "Fethiye'nin Kültürel Mirası",
+    "date": "18.10.2026",
+    "type": "bildiri",
+    "citation": "I. Fethiye Sempozyumu 2019 · Bildiri No: 08",
+    "settlements": ["Telmessos", "Kayaköy"]
+  },
+  {
+    "id": 59,
+    "slug": "likyada-doga-ve-cografya",
+    "title": "Likya'da Doğa ve Coğrafya",
+    "date": "17.10.2026",
+    "type": "antik-kaynak",
+    "citation": "Strabon XIV.2 · Plinius NH V",
+    "settlements": ["Ksanthos", "Telmessos", "Patara"]
+  },
+  {
+    "id": 60,
+    "slug": "likya-uygarliginin-mirasi",
+    "title": "Likya Uygarlığının Mirası",
+    "date": "16.10.2026",
+    "type": "kitap",
+    "citation": "Bean 1978 · Bryce 1986",
+    "settlements": ["Ksanthos", "Letoon", "Patara"]
+  }
+]

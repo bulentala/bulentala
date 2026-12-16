@@ -1,0 +1,4 @@
+@import "tailwindcss";
+.test {
+  @apply border border-red-500;
+}
