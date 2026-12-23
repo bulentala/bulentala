@@ -69,30 +69,6 @@ export default function Header() {
       ref={headerRef}
       className="relative flex h-[72px] items-center justify-between border-b border-black/[0.06]"
     >
-      <style>{`
-        .hdr-panel {
-          visibility: hidden;
-          opacity: 0;
-          clip-path: inset(0 0 0 100%);
-          transition:
-            clip-path 220ms cubic-bezier(0.23, 1, 0.32, 1),
-            opacity 160ms ease,
-            visibility 0s linear 220ms;
-        }
-        .hdr-panel[data-open='true'] {
-          visibility: visible;
-          opacity: 1;
-          clip-path: inset(0 0 0 0);
-          transition-delay: 0s;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hdr-panel {
-            clip-path: none;
-            transition: opacity 140ms ease, visibility 0s linear 140ms;
-          }
-          .hdr-panel[data-open='true'] { clip-path: none; transition-delay: 0s; }
-        }
-      `}</style>
 
       <Link
         href="/"
