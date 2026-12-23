@@ -20,6 +20,7 @@ export default function Header() {
   const [query, setQuery] = useState('');
   const router = useRouter();
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
   const headerRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -30,7 +31,10 @@ export default function Header() {
     setOpen((current) => (current === panel ? null : panel));
 
   // Sayfa değişince kapat
-  useEffect(() => setOpen(null), [pathname]);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setOpen(null);
+  }
 
   useEffect(() => {
     if (!open) return;
