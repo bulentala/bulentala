@@ -1,6 +1,7 @@
-import ArticleRow, { type Article } from './ArticleRow';
+import type { Result } from '../lib/search';
+import ArticleRow from './ArticleRow';
 
-export default function YearSection({ year, articles }: { year: string; articles: Article[] }) {
+export default function YearSection({ year, items }: { year: number; items: Result[] }) {
   return (
     <section className="mb-12">
       <div className="flex items-center gap-4 pb-3">
@@ -9,8 +10,8 @@ export default function YearSection({ year, articles }: { year: string; articles
       </div>
 
       <ol>
-        {articles.map((article) => (
-          <ArticleRow key={article.slug} article={article} />
+        {items.map(({ yazi }) => (
+          <ArticleRow key={yazi.slug} yazi={yazi} />
         ))}
       </ol>
     </section>

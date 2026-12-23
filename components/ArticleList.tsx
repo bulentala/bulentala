@@ -1,33 +1,40 @@
 import Link from 'next/link';
-import articles from '../data/articles.json';
+import { getYazilar } from '../lib/yazilar';
+import { search, type Result } from '../lib/search';
+import ArticleRow from './ArticleRow';
 import YearSection from './YearSection';
 
 export default function ArticleList({ q }: { q: string }) {
-  const needle = q.toLocaleLowerCase('tr');
-  const filtered = articles.filter((a) =>
-    `${a.title} ${a.tag}`.toLocaleLowerCase('tr').includes(needle)
-  );
+  const results = search(getYazilar(), q);
 
-  const grouped = filtered.reduce<Record<string, typeof articles>>((acc, a) => {
-    const y = a.iso.slice(0, 4);
-    (acc[y] ??= []).push(a);
-    return acc;
-  }, {});
-  const years = Object.keys(grouped).sort().reverse();
-
-  return (
-    <>
-      {q && (
+  if (q) {
+    return (
+      <>
         <p role="status" className="mb-8 text-[13px] text-[#6e6e73]">
-          “{q}” için {filtered.length} yazı ·{' '}
+          “{q}” için {results.length} yazı ·{' '}
           <Link href="/" className="text-[#0969da]">
             Temizle
           </Link>
         </p>
-      )}
+        <ol className="mb-12">
+          {results.map(({ yazi, snippet }) => (
+            <ArticleRow key={yazi.slug} yazi={yazi} snippet={snippet} />
+          ))}
+        </ol>
+      </>
+    );
+  }
 
-      {years.map((year) => (
-        <YearSection key={year} year={year} articles={grouped[year]} />
+  const years = new Map<number, Result[]>();
+  for (const result of results) {
+    const year = result.yazi.date.getUTCFullYear();
+    years.set(year, [...(years.get(year) ?? []), result]);
+  }
+
+  return (
+    <>
+      {[...years].map(([year, items]) => (
+        <YearSection key={year} year={year} items={items} />
       ))}
     </>
   );
