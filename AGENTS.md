@@ -36,3 +36,43 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:project-rules -->
+
+## Project Rules (bulentala)
+
+### Commands & Verification
+
+- Use `pnpm` for package management and scripts. Never run `npm`, `yarn`, or `npx` except when required by the `nextjs-agent-feedback` block above or requested by the user.
+- After code edits, run `pnpm check` (`pnpm typecheck && pnpm lint && pnpm format:check`). Run `pnpm format` first if formatting fails.
+- Run `pnpm build` after changing routes, `next.config.ts`, `lib/content/`, or caching directives.
+
+### Stack & Directory Layout
+
+- Next.js 16.5.3 (App Router, Turbopack, Cache Components, Partial Prefetching), React 19.3.1, TypeScript (`@/*` alias), Tailwind CSS 4.3.3.
+- Root-level `app/`, `lib/`, and `content/` directories. There is NO `src/` directory.
+- Keep components as Server Components by default. Add `'use client'` only for browser state, effects, or event handlers.
+
+### Next.js 16 Conventions
+
+- Treat `params` and `searchParams` as `Promise<...>` and `await` them.
+- Wrap dynamic `params` access inside `<Suspense>` (follow `app/blog/[slug]/page.tsx`).
+- Place `'use cache'` inside async functions that read files via `node:fs/promises` (follow `lib/content/index.ts`).
+
+### Markdown & Zod Content Stack
+
+- Posts live in `/content/posts/*.md` with lowercase ASCII kebab-case filenames matching `/^[a-z0-9]+(?:-[a-z0-9]+)*$/`. Prettier ignores `/content/`.
+- Schema and types live exclusively in `lib/content/schema.ts` (`postFrontmatterSchema`, `PostFrontmatter`, `PostSummary`, `Post`). Reuse them; do not duplicate interfaces.
+- HTML rendering lives in `lib/content/markdown.ts`. Keep `rehypeSanitize` before `rehypeSlug`, `rehypeAutolinkHeadings`, and `rehypePrettyCode`.
+- Data access lives in `lib/content/index.ts` and imports `server-only`. Never import `lib/content/*` inside `'use client'` files.
+- Markdown typography and Shiki dual-theme styles (`--shiki-light`, `--shiki-dark`) live in `app/globals.css` under `.markdown-body`.
+
+### Lint, Format & Boundaries
+
+- Keep `eslint` on `^9` (`eslint-config-next` plugins do not support ESLint 10). Never install `eslint-plugin-prettier`; `eslint-config-prettier/flat` stays last in `eslint.config.mjs`.
+- `.prettierrc` is the single formatting source of truth. Do not add formatting rules to ESLint.
+- Never edit `pnpm-lock.yaml`, `.next/`, `next-env.d.ts`, or the auto-generated `nextjs-*` blocks above.
+- Do not install new dependencies, create a database/Docker setup, or introduce MDX without asking first.
+- Keep code identifiers and file slugs in ASCII; write user-facing UI text in Turkish and format dates with `Intl.DateTimeFormat('tr-TR')`.
+
+<!-- END:project-rules -->
