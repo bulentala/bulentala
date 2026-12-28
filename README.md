@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# bulentala
 
-## Getting Started
+Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript ve Tailwind CSS v4 ile geliştirilmiş saf Markdown tabanlı blog uygulaması.
 
-First, run the development server:
+## Teknoloji Yığını
+
+- **Framework:** Next.js 16.5.3 (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
+- **UI & Stil:** React 19.3.1, Tailwind CSS 4.3.3 (`@tailwindcss/turbopack`)
+- **İçerik Hattı:** `gray-matter`, `zod`, `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-sanitize`, `rehype-autolink-headings`, `rehype-pretty-code`, `shiki`
+- **Kalite Araçları:** TypeScript 5, ESLint 9 (`eslint-config-next`, `eslint-config-prettier/flat`), Prettier 3 (`prettier-plugin-tailwindcss`)
+
+## Komutlar
+
+Paket yöneticisi olarak yalnızca **pnpm** kullanılır:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev           # Geliştirme sunucusu
+pnpm build         # Üretim derlemesi
+pnpm start         # Üretim sunucusu
+pnpm typecheck     # tsc --noEmit
+pnpm lint          # eslint .
+pnpm format        # prettier --write .
+pnpm format:check  # prettier --check .
+pnpm test          # Birim testler (node:test)
+pnpm check         # typecheck + lint + format:check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## İçerik Ekleme (`content/posts/`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Her yazı `content/posts/<slug>.md` yolunda bulunur. Dosya adı `/^[a-z0-9]+(?:-[a-z0-9]+)*$/` desenine uymalıdır (`README.md` varsa otomatik yok sayılır).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Zorunlu ve isteğe bağlı frontmatter alanları (`lib/content/schema.ts`):
 
-## Learn More
+```yaml
+---
+title: Yazı Başlığı
+description: Kısa açıklama (en fazla 240 karakter)
+date: 2026-12-28 # YYYY-MM-DD veya ISO datetime
+updatedAt: 2026-12-29 # isteğe bağlı
+tags:
+  - nextjs
+draft: false # üretimde gizlemek için true
+---
+```
 
-To learn more about Next.js, take a look at the following resources:
+- JavaScript frontmatter (`---js`) güvenlik nedeniyle kapalıdır.
+- Tarihler UTC deterministik olarak biçimlendirilir (`formatPostDate`).
+- Zamanlanmış yayın için `draft: true` kullanın.
+- `content/posts/*.md` içindeki ham HTML bloklarını güvenli biçimde işlemek için yerelde `pnpm add rehype-raw` kurup `lib/content/markdown.ts` içindeki ilgili yorum satırını etkinleştirebilirsiniz.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Ortam Değişkenleri
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Üretim ortamında canonical URL, Open Graph, `sitemap.xml` ve `robots.txt` için aşağıdaki değişkeni tanımlayın:
 
-## Deploy on Vercel
+```bash
+NEXT_PUBLIC_SITE_URL=https://alan-adiniz.com
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tanımlanmazsa `lib/site.ts` varsayılan olarak `http://localhost:3000` kullanır.

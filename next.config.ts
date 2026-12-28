@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    '/': ['./content/posts/**/*'],
+    '/blog': ['./content/posts/**/*'],
+    '/blog/[slug]': ['./content/posts/**/*'],
+  },
   turbopack: {
     rules: {
       '*.css': {

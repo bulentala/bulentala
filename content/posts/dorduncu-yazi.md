@@ -8,11 +8,6 @@ tags:
 draft: false
 ---
 
----
-title: Markdown example, explained
-source: https://markdownpaper.app/guides/markdown-example/
----
-
 # Markdown example, explained
 
 This file shows every common part of Markdown, and says how each one is

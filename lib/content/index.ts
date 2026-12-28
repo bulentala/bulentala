@@ -1,19 +1,32 @@
 import 'server-only';
-import { readdir, readFile } from 'node:fs/promises';
+import { lstat, readdir, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
+import { cacheLife } from 'next/cache';
 import matter from 'gray-matter';
 import { postFrontmatterSchema, type Post, type PostSummary } from '@/lib/content/schema';
+import {
+  extractFrontmatterBlock,
+  formatPostDate,
+  isValidSlug,
+  MATTER_OPTIONS,
+} from '@/lib/content/helpers';
 import { markdownToHtml } from '@/lib/content/markdown';
 
 const POSTS_DIR = path.resolve(process.cwd(), 'content', 'posts');
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const IGNORED_FILES = new Set(['README.md']);
+const READ_BATCH_SIZE = 16;
+
+export { formatPostDate, isValidSlug };
 
 function isNotFoundError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
 }
 
-function parsePost(slug: string, raw: string) {
-  const { data, content } = matter(raw);
+function parseMatter(raw: string) {
+  return matter(raw, MATTER_OPTIONS);
+}
+
+function parseFrontmatterData(slug: string, data: unknown) {
   const parsed = postFrontmatterSchema.safeParse(data);
 
   if (!parsed.success) {
@@ -23,13 +36,75 @@ function parsePost(slug: string, raw: string) {
     throw new Error(`Geçersiz frontmatter (${slug}.md): ${details}`);
   }
 
-  return { frontmatter: parsed.data, content };
+  return parsed.data;
+}
+
+async function resolveSafePostPath(slug: string): Promise<string | null> {
+  const candidatePath = path.resolve(POSTS_DIR, `${slug}.md`);
+  if (!candidatePath.startsWith(`${POSTS_DIR}${path.sep}`)) {
+    return null;
+  }
+
+  try {
+    const stats = await lstat(candidatePath);
+    if (stats.isSymbolicLink() || !stats.isFile()) {
+      return null;
+    }
+
+    const [realPostsDir, realFilePath] = await Promise.all([
+      realpath(POSTS_DIR),
+      realpath(candidatePath),
+    ]);
+
+    if (!realFilePath.startsWith(`${realPostsDir}${path.sep}`)) {
+      return null;
+    }
+
+    return realFilePath;
+  } catch (error) {
+    if (isNotFoundError(error)) {
+      return null;
+    }
+    throw error;
+  }
+}
+
+async function readPostSummary(file: string, isProd: boolean): Promise<PostSummary | null> {
+  const slug = file.slice(0, -3);
+  if (!isValidSlug(slug)) {
+    throw new Error(
+      `Geçersiz slug dosya adı: ${file} (yalnızca küçük ASCII harf, rakam ve tire kullanın)`,
+    );
+  }
+
+  const safePath = await resolveSafePostPath(slug);
+  if (!safePath) {
+    return null;
+  }
+
+  const raw = await readFile(/*turbopackIgnore: true*/ safePath, 'utf8');
+  const frontmatterBlock = extractFrontmatterBlock(raw);
+  const { data } = parseMatter(frontmatterBlock);
+
+  if (
+    isProd &&
+    typeof data === 'object' &&
+    data !== null &&
+    'draft' in data &&
+    data.draft === true
+  ) {
+    return null;
+  }
+
+  const frontmatter = parseFrontmatterData(slug, data);
+  return { slug, frontmatter };
 }
 
 export async function getAllPosts(): Promise<PostSummary[]> {
   'use cache';
-  let entries: string[];
+  cacheLife('max');
 
+  let entries: string[];
   try {
     entries = await readdir(POSTS_DIR);
   } catch (error) {
@@ -39,42 +114,35 @@ export async function getAllPosts(): Promise<PostSummary[]> {
     throw error;
   }
 
-  const mdFiles = entries.filter((file) => file.endsWith('.md'));
+  const mdFiles = entries.filter((file) => file.endsWith('.md') && !IGNORED_FILES.has(file));
   const isProd = process.env.NODE_ENV === 'production';
+  const posts: PostSummary[] = [];
 
-  const posts = await Promise.all(
-    mdFiles.map(async (file) => {
-      const slug = file.slice(0, -3);
-      if (!SLUG_PATTERN.test(slug)) {
-        throw new Error(`Geçersiz slug dosya adı: ${file} (sadece a-z, 0-9 ve - kullan)`);
+  for (let i = 0; i < mdFiles.length; i += READ_BATCH_SIZE) {
+    const batch = mdFiles.slice(i, i + READ_BATCH_SIZE);
+    const results = await Promise.all(batch.map((file) => readPostSummary(file, isProd)));
+    for (const post of results) {
+      if (post) {
+        posts.push(post);
       }
-
-      const raw = await readFile(path.join(POSTS_DIR, file), 'utf8');
-      const { frontmatter } = parsePost(slug, raw);
-      return { slug, frontmatter };
-    }),
-  );
-
-  return posts
-    .filter((post) => !(isProd && post.frontmatter.draft))
-    .sort((a, b) => b.frontmatter.date.getTime() - a.frontmatter.date.getTime());
-}
-
-export async function getPostBySlug(slug: string): Promise<Post | null> {
-  'use cache';
-  if (!SLUG_PATTERN.test(slug)) {
-    return null;
+    }
   }
 
-  const filePath = path.resolve(POSTS_DIR, `${slug}.md`);
-  if (!filePath.startsWith(`${POSTS_DIR}${path.sep}`)) {
+  return posts.sort((a, b) => b.frontmatter.date.getTime() - a.frontmatter.date.getTime());
+}
+
+async function getCachedPostBySlug(slug: string): Promise<Post | null> {
+  'use cache';
+  cacheLife('max');
+
+  const safePath = await resolveSafePostPath(slug);
+  if (!safePath) {
     return null;
   }
 
   let raw: string;
-
   try {
-    raw = await readFile(filePath, 'utf8');
+    raw = await readFile(/*turbopackIgnore: true*/ safePath, 'utf8');
   } catch (error) {
     if (isNotFoundError(error)) {
       return null;
@@ -82,7 +150,8 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     throw error;
   }
 
-  const { frontmatter, content } = parsePost(slug, raw);
+  const { data, content } = parseMatter(raw);
+  const frontmatter = parseFrontmatterData(slug, data);
 
   if (process.env.NODE_ENV === 'production' && frontmatter.draft) {
     return null;
@@ -92,10 +161,17 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   return { slug, frontmatter, contentHtml };
 }
 
-export function formatPostDate(date: Date): string {
-  return new Intl.DateTimeFormat('tr-TR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(date);
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  if (!isValidSlug(slug)) {
+    return null;
+  }
+
+  // Check against the cached post list first so requests for arbitrary
+  // nonexistent slugs never populate 'use cache' with null entries.
+  const posts = await getAllPosts();
+  if (!posts.some((post) => post.slug === slug)) {
+    return null;
+  }
+
+  return getCachedPostBySlug(slug);
 }
