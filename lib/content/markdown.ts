@@ -3,6 +3,7 @@ import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
+import rehypeRaw from 'rehype-raw';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypePrettyCode from 'rehype-pretty-code';
@@ -128,13 +129,11 @@ function rehypeDemoteHeadings() {
   };
 }
 
-// NOTE: `rehype-raw` could not be installed in this sandbox because `pnpm` is unavailable.
-// Once `pnpm add rehype-raw` is run locally, import `rehypeRaw` from 'rehype-raw' and replace
-// `.use(remarkRehype)` with `.use(remarkRehype, { allowDangerousHtml: true }).use(rehypeRaw)`.
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
-  .use(remarkRehype)
+  .use(remarkRehype, { allowDangerousHtml: true })
+  .use(rehypeRaw)
   .use(rehypeSanitize, sanitizeSchema)
   .use(rehypeDemoteHeadings)
   .use(rehypeTurkishSlug)
