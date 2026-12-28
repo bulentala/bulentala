@@ -5,10 +5,14 @@ import { cacheLife } from 'next/cache';
 import matter from 'gray-matter';
 import { postFrontmatterSchema, type Post, type PostSummary } from '@/lib/content/schema';
 import {
+  estimateReadingTime,
   extractFrontmatterBlock,
+  extractToc,
   formatPostDate,
   isValidSlug,
   MATTER_OPTIONS,
+  type SearchPostItem,
+  type TocItem,
 } from '@/lib/content/helpers';
 import { markdownToHtml } from '@/lib/content/markdown';
 
@@ -16,7 +20,8 @@ const POSTS_DIR = path.resolve(process.cwd(), 'content', 'posts');
 const IGNORED_FILES = new Set(['README.md']);
 const READ_BATCH_SIZE = 16;
 
-export { formatPostDate, isValidSlug };
+export { estimateReadingTime, extractToc, formatPostDate, isValidSlug };
+export type { SearchPostItem, TocItem };
 
 function isNotFoundError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
@@ -174,4 +179,20 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   }
 
   return getCachedPostBySlug(slug);
+}
+
+export async function getAdjacentPosts(
+  slug: string,
+): Promise<{ previous: PostSummary | null; next: PostSummary | null }> {
+  const posts = await getAllPosts();
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index === -1) {
+    return { previous: null, next: null };
+  }
+
+  // Posts are sorted newest-first: "next" is newer (index - 1), "previous" is older (index + 1).
+  return {
+    previous: index < posts.length - 1 ? posts[index + 1] : null,
+    next: index > 0 ? posts[index - 1] : null,
+  };
 }

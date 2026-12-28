@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import matter from 'gray-matter';
 import { dateSchema, postFrontmatterSchema } from '../lib/content/schema.ts';
 import {
+  estimateReadingTime,
   extractFrontmatterBlock,
+  extractToc,
   formatPostDate,
   isValidSlug,
   MATTER_OPTIONS,
@@ -167,4 +169,43 @@ test('frozen processor isolates slug deduplication across concurrent calls', asy
   assert.match(second, /id="tekrar"/);
   assert.equal(first.includes('id="tekrar-1"'), false);
   assert.equal(second.includes('id="tekrar-1"'), false);
+});
+
+test('markdownToHtml preserves allowed raw HTML while keeping XSS stripping active', async () => {
+  const md = [
+    '<details><summary>Detay</summary><p><mark>Vurgulu</mark> ve <u>altı çizili</u></p></details>',
+    '<h2 id="raw-baslik">Raw Başlık</h2>',
+    '<div onclick="alert(1)"><img src="/test.png" alt="Test" width="120" height="60" loading="lazy"></div>',
+  ].join('\n\n');
+
+  const html = await markdownToHtml(md);
+  assert.match(html, /<details><summary>Detay<\/summary>/);
+  assert.match(html, /<mark>Vurgulu<\/mark>/);
+  assert.match(html, /<u>altı çizili<\/u>/);
+  assert.match(html, /<h3 id="raw-baslik">Raw Başlık/);
+  assert.match(html, /<img[^>]*src="\/test\.png"[^>]*>/);
+  assert.equal(/onclick=/i.test(html), false);
+});
+
+test('extractToc extracts h2-h4 headings, strips anchors, and decodes entities', () => {
+  const html = [
+    '<h2 id="giris">Giriş &amp; Kapsam<a class="heading-anchor" href="#giris">#</a></h2>',
+    '<h3 id="kurulum">Kurulum <code>pnpm</code><a class="heading-anchor" href="#kurulum">#</a></h3>',
+    '<h4 id="detay">Alt Detay<a class="heading-anchor" href="#detay">#</a></h4>',
+    '<h5 id="ignored">Atlanmalı<a class="heading-anchor" href="#ignored">#</a></h5>',
+  ].join('\n');
+
+  assert.deepEqual(extractToc(html), [
+    { id: 'giris', text: 'Giriş & Kapsam', level: 2 },
+    { id: 'kurulum', text: 'Kurulum pnpm', level: 3 },
+    { id: 'detay', text: 'Alt Detay', level: 4 },
+  ]);
+});
+
+test('estimateReadingTime ignores preformatted code blocks and enforces minimum 1 minute', () => {
+  assert.equal(estimateReadingTime('<p>Kısa metin</p>'), 1);
+
+  const prose = `<p>${'kelime '.repeat(400)}</p>`;
+  const code = `<pre><code>${'const x = 1;\n'.repeat(500)}</code></pre>`;
+  assert.equal(estimateReadingTime(`${prose}${code}`), 2);
 });

@@ -1,98 +1,281 @@
 @import 'tailwindcss';
 
-@theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-}
+/* Enable class-based dark mode alongside system preference if toggled */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --code-bg: #f6f8fa;
-  --mark-bg: #fff8c5;
-  color-scheme: light dark;
+  color-scheme: light;
+
+  /* Surfaces (Geist Light) */
+  --ds-background-100: hsl(0 0% 100%);
+  --ds-background-200: hsl(0 0% 98%);
+
+  /* Solid Gray Scale */
+  --ds-gray-100: hsl(0 0% 95%);
+  --ds-gray-200: hsl(0 0% 92%);
+  --ds-gray-300: hsl(0 0% 90%);
+  --ds-gray-400: hsl(0 0% 92%);
+  --ds-gray-500: hsl(0 0% 79%);
+  --ds-gray-600: hsl(0 0% 66%);
+  --ds-gray-700: hsl(0 0% 56%);
+  --ds-gray-800: hsl(0 0% 49%);
+  --ds-gray-900: hsl(0 0% 40%);
+  --ds-gray-1000: hsl(0 0% 9%);
+
+  /* Alpha Gray Scale (shadows, overlays, blended edges) */
+  --ds-gray-alpha-100: hsla(0, 0%, 0%, 0.05);
+  --ds-gray-alpha-200: hsla(0, 0%, 0%, 0.08);
+  --ds-gray-alpha-300: hsla(0, 0%, 0%, 0.1);
+  --ds-gray-alpha-400: hsla(0, 0%, 0%, 0.08);
+  --ds-gray-alpha-500: hsla(0, 0%, 0%, 0.21);
+  --ds-gray-alpha-600: hsla(0, 0%, 0%, 0.34);
+  --ds-gray-alpha-900: hsla(0, 0%, 0%, 0.61);
+  --ds-gray-alpha-1000: hsla(0, 0%, 0%, 0.91);
+
+  /* Signal Accents (use sparingly) */
+  --ds-blue-100: hsl(212 100% 97%);
+  --ds-blue-200: hsl(210 100% 96%);
+  --ds-blue-700: hsl(212 100% 48%);
+  --ds-blue-900: hsl(211 100% 42%);
+  --ds-amber-200: hsl(44 100% 92%);
+  --ds-amber-900: hsl(30 100% 32%);
+  --ds-red-200: hsl(0 100% 96%);
+  --ds-red-900: hsl(358 66% 48%);
+  --ds-green-200: hsl(120 60% 95%);
+  --ds-green-900: hsl(133 50% 32%);
+  --ds-teal-200: hsl(167 70% 94%);
+  --ds-teal-900: hsl(174 91% 25%);
+  --ds-purple-200: hsl(277 87% 97%);
+  --ds-purple-900: hsl(274 71% 43%);
+  --ds-pink-200: hsl(340 90% 96%);
+  --ds-pink-900: hsl(336 65% 45%);
+
+  /* Secondary reading ink override observed on nextjs.org */
+  --ds-copy-secondary: #4d4d4d;
+
+  /* Inline <mark> highlight token */
+  --ds-mark-bg: hsl(46 100% 86%);
+
+  /* Geist Materials / Translucent Shadow-Borders */
+  --ds-shadow-border: 0 0 0 1px var(--ds-gray-alpha-400);
+  --ds-shadow-small: 0px 2px 2px rgba(0, 0, 0, 0.04);
+  --ds-shadow-border-small: var(--ds-shadow-border), var(--ds-shadow-small);
+  --ds-shadow-medium: 0px 2px 2px rgba(0, 0, 0, 0.04), 0px 8px 8px -8px rgba(0, 0, 0, 0.04);
+  --ds-shadow-border-medium: var(--ds-shadow-border), var(--ds-shadow-medium);
+  --ds-shadow-large: 0px 2px 2px rgba(0, 0, 0, 0.04), 0px 8px 16px -4px rgba(0, 0, 0, 0.04);
+  --ds-shadow-border-large: var(--ds-shadow-border), var(--ds-shadow-large);
+  --ds-shadow-tooltip:
+    var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 4px 8px rgba(0, 0, 0, 0.04);
+  --ds-shadow-menu:
+    var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 4px 8px -4px rgba(0, 0, 0, 0.04),
+    0px 16px 24px -8px rgba(0, 0, 0, 0.06);
+  --ds-shadow-modal:
+    var(--ds-shadow-border), 0px 1px 1px rgba(0, 0, 0, 0.02), 0px 8px 16px -4px rgba(0, 0, 0, 0.04),
+    0px 24px 32px -8px rgba(0, 0, 0, 0.06);
+  --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-blue-700);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d1117;
-    --foreground: #e6edf3;
-    --code-bg: #161b22;
-    --mark-bg: #6e5917;
-  }
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces (Geist Dark) */
+  --ds-background-100: hsl(0 0% 4%);
+  --ds-background-200: hsl(0 0% 0%);
+
+  /* Solid Gray Scale */
+  --ds-gray-100: hsl(0 0% 10%);
+  --ds-gray-200: hsl(0 0% 12%);
+  --ds-gray-300: hsl(0 0% 16%);
+  --ds-gray-400: hsl(0 0% 18%);
+  --ds-gray-500: hsl(0 0% 27%);
+  --ds-gray-600: hsl(0 0% 53%);
+  --ds-gray-700: hsl(0 0% 56%);
+  --ds-gray-800: hsl(0 0% 49%);
+  --ds-gray-900: hsl(0 0% 63%);
+  --ds-gray-1000: hsl(0 0% 93%);
+
+  /* Alpha Gray Scale */
+  --ds-gray-alpha-100: hsla(0, 0%, 100%, 0.06);
+  --ds-gray-alpha-200: hsla(0, 0%, 100%, 0.09);
+  --ds-gray-alpha-300: hsla(0, 0%, 100%, 0.13);
+  --ds-gray-alpha-400: hsla(0, 0%, 100%, 0.14);
+  --ds-gray-alpha-500: hsla(0, 0%, 100%, 0.24);
+  --ds-gray-alpha-600: hsla(0, 0%, 100%, 0.51);
+  --ds-gray-alpha-900: hsla(0, 0%, 100%, 0.61);
+  --ds-gray-alpha-1000: hsla(0, 0%, 100%, 0.92);
+
+  /* Signal Accents (Dark-tuned contrast) */
+  --ds-blue-100: hsl(216 50% 12%);
+  --ds-blue-200: hsl(214 59% 15%);
+  --ds-blue-700: hsl(212 100% 48%);
+  --ds-blue-900: hsl(210 100% 66%);
+  --ds-amber-200: hsl(32 100% 10%);
+  --ds-amber-900: hsl(35 100% 52%);
+  --ds-red-200: hsl(357 46% 16%);
+  --ds-red-900: hsl(358 100% 69%);
+  --ds-green-200: hsl(137 50% 12%);
+  --ds-green-900: hsl(131 43% 57%);
+  --ds-teal-200: hsl(170 74% 9%);
+  --ds-teal-900: hsl(174 90% 41%);
+  --ds-purple-200: hsl(281 38% 16%);
+  --ds-purple-900: hsl(275 80% 71%);
+  --ds-pink-200: hsl(335 43% 16%);
+  --ds-pink-900: hsl(341 90% 67%);
+
+  --ds-copy-secondary: #a1a1a1;
+  --ds-mark-bg: hsl(42 64% 24%);
+
+  --ds-shadow-small: 0px 1px 2px rgba(0, 0, 0, 0.16);
+  --ds-shadow-medium: 0px 2px 2px rgba(0, 0, 0, 0.32), 0px 8px 8px -8px rgba(0, 0, 0, 0.16);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-background-100: var(--ds-background-100);
+  --color-background-200: var(--ds-background-200);
+  --color-gray-100: var(--ds-gray-100);
+  --color-gray-200: var(--ds-gray-200);
+  --color-gray-300: var(--ds-gray-300);
+  --color-gray-400: var(--ds-gray-400);
+  --color-gray-500: var(--ds-gray-500);
+  --color-gray-600: var(--ds-gray-600);
+  --color-gray-700: var(--ds-gray-700);
+  --color-gray-800: var(--ds-gray-800);
+  --color-gray-900: var(--ds-gray-900);
+  --color-gray-1000: var(--ds-gray-1000);
+  --color-accent-blue: var(--ds-blue-700);
+  --color-link: var(--ds-blue-900);
+  --color-copy-secondary: var(--ds-copy-secondary);
 }
 
 @layer base {
+  html {
+    background-color: var(--ds-background-200);
+    color: var(--ds-gray-1000);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--ds-background-200);
+    color: var(--ds-gray-1000);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background-color: var(--ds-blue-200);
+    color: var(--ds-gray-1000);
+  }
+
+  :where(a, button, summary, input, [tabindex]):focus-visible {
+    outline: none;
+    box-shadow: var(--ds-focus-ring);
   }
 }
 
 @layer components {
+  .geist-focus-ring:focus-visible {
+    outline: none;
+    box-shadow: var(--ds-focus-ring);
+  }
+
+  .geist-card-link:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ds-blue-700);
+  }
+
   .markdown-body {
-    line-height: 1.75;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ds-gray-1000);
     overflow-wrap: break-word;
   }
 
+  .markdown-body > :first-child {
+    margin-top: 0;
+  }
+
   .markdown-body h2 {
-    margin-top: 2.25rem;
-    margin-bottom: 0.75rem;
+    margin-top: 2.75rem;
+    margin-bottom: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ds-gray-400);
     font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.3;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: var(--ds-gray-1000);
+    scroll-margin-top: 6rem;
+  }
+
+  .markdown-body > h2:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .markdown-body h3 {
-    margin-top: 1.75rem;
-    margin-bottom: 0.5rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
     font-size: 1.25rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--ds-gray-1000);
+    scroll-margin-top: 6rem;
   }
 
   .markdown-body h4 {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
     margin-bottom: 0.5rem;
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ds-gray-1000);
+    scroll-margin-top: 6rem;
   }
 
   .markdown-body h5 {
-    margin-top: 1.25rem;
-    margin-bottom: 0.4rem;
-    font-size: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ds-gray-1000);
+    scroll-margin-top: 6rem;
   }
 
   .markdown-body h6 {
     margin-top: 1.25rem;
     margin-bottom: 0.4rem;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    line-height: 1.45;
-    opacity: 0.85;
+    line-height: 1.4;
+    color: var(--ds-gray-900);
+    scroll-margin-top: 6rem;
   }
 
-  .markdown-body p,
-  .markdown-body ul,
-  .markdown-body ol,
-  .markdown-body blockquote,
-  .markdown-body pre,
-  .markdown-body table,
-  .markdown-body details,
-  .markdown-body figure[data-rehype-pretty-code-figure] {
-    margin-top: 1rem;
+  .markdown-body p {
+    margin-block: 1.25em;
+    color: var(--ds-gray-1000);
   }
 
-  .markdown-body figure[data-rehype-pretty-code-figure] pre {
-    margin-top: 0;
+  .markdown-body strong {
+    font-weight: 600;
+    color: var(--ds-gray-1000);
   }
 
   .markdown-body ul,
   .markdown-body ol {
+    margin-block: 1.25em;
     padding-left: 1.5rem;
   }
 
@@ -104,100 +287,293 @@
     list-style-type: decimal;
   }
 
+  .markdown-body li {
+    margin-block: 0.4em;
+  }
+
+  .markdown-body li::marker {
+    color: var(--ds-gray-700);
+  }
+
+  .markdown-body li > ul,
+  .markdown-body li > ol {
+    margin-block: 0.5em;
+  }
+
   .markdown-body a {
+    color: var(--ds-blue-900);
+    font-weight: 500;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--ds-blue-900) 45%, transparent);
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+
+  .markdown-body a:hover {
+    text-decoration-color: var(--ds-blue-900);
   }
 
   .markdown-body .heading-anchor {
-    margin-left: 0.4rem;
+    margin-left: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--ds-gray-700);
     text-decoration: none;
     opacity: 0;
-    transition: opacity 150ms ease;
+    transition:
+      opacity 150ms ease,
+      color 150ms ease;
   }
 
   .markdown-body :is(h2, h3, h4, h5, h6):hover .heading-anchor,
   .markdown-body .heading-anchor:focus-visible {
-    opacity: 0.65;
+    opacity: 1;
+    color: var(--ds-gray-900);
   }
 
   .markdown-body blockquote {
-    border-left: 3px solid color-mix(in srgb, currentColor 35%, transparent);
-    padding-left: 1rem;
-    opacity: 0.85;
+    margin-block: 1.5em;
+    border-left: 2px solid var(--ds-gray-500);
+    padding: 0.125rem 0 0.125rem 1.125rem;
+    color: var(--ds-copy-secondary);
+  }
+
+  .markdown-body blockquote > :first-child {
+    margin-top: 0;
+  }
+
+  .markdown-body blockquote > :last-child {
+    margin-bottom: 0;
   }
 
   .markdown-body hr {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    margin-block: 2.5rem;
     border: 0;
-    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-top: 1px solid var(--ds-gray-400);
   }
 
   .markdown-body img {
     display: block;
     max-width: 100%;
     height: auto;
-    border-radius: 0.375rem;
+    margin-block: 1.5em;
+    border-radius: 0.75rem;
+    box-shadow: var(--ds-shadow-border);
+    background-color: var(--ds-background-100);
   }
 
   .markdown-body details {
-    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-    border-radius: 0.5rem;
-    padding: 0.75rem 1rem;
+    margin-block: 1.5em;
+    border-radius: 0.75rem;
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+    padding: 0.875rem 1.125rem;
   }
 
   .markdown-body summary {
     cursor: pointer;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ds-gray-1000);
+    border-radius: 0.375rem;
+  }
+
+  .markdown-body details[open] > summary {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--ds-gray-400);
   }
 
   .markdown-body mark {
-    border-radius: 0.2rem;
-    background-color: var(--mark-bg);
-    color: inherit;
-    padding: 0.05em 0.25em;
+    border-radius: 0.25rem;
+    background-color: var(--ds-mark-bg);
+    color: var(--ds-gray-1000);
+    padding: 0.05em 0.3em;
   }
 
   .markdown-body :not(pre) > code {
-    border-radius: 0.25rem;
-    background-color: color-mix(in srgb, currentColor 8%, transparent);
-    padding: 0.125rem 0.375rem;
+    font-family: var(--font-mono);
     font-size: 0.875em;
+    font-weight: 400;
+    border-radius: 5px;
+    background-color: var(--ds-gray-100);
+    color: var(--ds-gray-1000);
+    box-shadow: var(--ds-shadow-border);
+    padding: 0.125rem 0.375rem;
+    word-break: break-word;
+  }
+
+  .markdown-body figure[data-rehype-pretty-code-figure] {
+    margin-block: 1.5em;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+  }
+
+  .markdown-body figure[data-rehype-pretty-code-figure] > figcaption[data-rehype-pretty-code-title],
+  .markdown-body .code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border-bottom: 1px solid var(--ds-gray-400);
+    background-color: var(--ds-background-200);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--ds-gray-900);
+  }
+
+  .markdown-body .code-block-lang {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--ds-gray-900);
+    user-select: none;
+  }
+
+  .markdown-body .code-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 1.75rem;
+    padding-inline: 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--ds-gray-900);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+    flex-shrink: 0;
+  }
+
+  .markdown-body .code-copy-button:hover {
+    background-color: var(--ds-gray-100);
+    color: var(--ds-gray-1000);
+  }
+
+  .markdown-body .code-copy-button[data-copied='true'] {
+    color: var(--ds-green-900);
   }
 
   .markdown-body pre {
+    margin-block: 1.5em;
     overflow-x: auto;
-    border-radius: 0.5rem;
-    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
-    background-color: var(--code-bg);
-    padding: 1rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
+    border-radius: 0.75rem;
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+    padding: 1rem 1.125rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+
+  .markdown-body figure[data-rehype-pretty-code-figure] pre {
+    margin-block: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--ds-background-100);
+  }
+
+  .markdown-body pre code {
+    display: grid;
+    font-family: var(--font-mono);
+    font-size: inherit;
+    line-height: inherit;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .markdown-body .code-block-standalone {
+    margin-block: 1.5em;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+  }
+
+  .markdown-body .code-block-standalone > pre {
+    margin-block: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .markdown-body .markdown-table-wrap {
+    margin-block: 1.5em;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
   }
 
   .markdown-body table {
-    display: block;
-    overflow-x: auto;
+    width: 100%;
     border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .markdown-body > table {
+    display: block;
+    margin-block: 1.5em;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background-color: var(--ds-background-100);
+    box-shadow: var(--ds-shadow-border);
+  }
+
+  .markdown-body thead {
+    background-color: var(--ds-background-200);
   }
 
   .markdown-body th,
   .markdown-body td {
-    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-    padding: 0.5rem 0.75rem;
+    padding: 0.625rem 0.875rem;
     text-align: left;
+    border-bottom: 1px solid var(--ds-gray-400);
+    vertical-align: top;
   }
 
+  .markdown-body th + th,
+  .markdown-body td + td {
+    border-left: 1px solid var(--ds-gray-400);
+  }
+
+  .markdown-body tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .markdown-body th {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: var(--ds-gray-900);
+    white-space: nowrap;
+  }
+
+  /* Shiki dual-theme switching synchronized with .dark class */
   .markdown-body code[data-theme*=' '],
   .markdown-body code[data-theme*=' '] span {
     color: var(--shiki-light);
   }
 
-  @media (prefers-color-scheme: dark) {
-    .markdown-body code[data-theme*=' '],
-    .markdown-body code[data-theme*=' '] span {
-      color: var(--shiki-dark);
-    }
+  .dark .markdown-body code[data-theme*=' '],
+  .dark .markdown-body code[data-theme*=' '] span {
+    color: var(--shiki-dark);
   }
 }
